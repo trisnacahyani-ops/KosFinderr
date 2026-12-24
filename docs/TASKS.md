@@ -4,7 +4,7 @@
 
 | ID | Tujuan | Story dan AC | File yang Boleh Diubah | Cara Pengujian | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| T01 | Inisialisasi konfigurasi Supabase (`--dart-define`) pada aplikasi | US-01 / AC 1 | `lib/core/supabase_config.dart`, `lib/main.dart` | Jalankan aplikasi di emulator dan pastikan inisialisasi Supabase berhasil tanpa error | Todo |
+| T01 | Inisialisasi konfigurasi Supabase (`--dart-define`) pada aplikasi | US-01 / AC 1 | `lib/core/supabase_config.dart`, `lib/main.dart` | Jalankan aplikasi di emulator dan pastikan inisialisasi Supabase berhasil tanpa error | DONE |
 | T02 | Membuat model `KosModel` dengan `fromJson` dan `toJson` | US-01, US-04 / AC 1, AC 4 | `lib/models/kos_model.dart` | Jalankan unit test parsing JSON ke `KosModel` dan sebaliknya | Todo |
 | T03 | Membuat `KosRepository` untuk mengambil daftar dan detail kos dari Supabase | US-01, US-04 / AC 1, AC 4 | `lib/repositories/kos_repository.dart` | Uji pemanggilan `getAllKos()` dan `getKosById()` terhadap data Supabase | Todo |
 | T04 | Membuat `KosProvider` untuk state daftar kos, loading, error, dan data kosong | US-01 / AC 1 | `lib/providers/kos_provider.dart`, `lib/main.dart` | Uji perubahan state `isLoading`, `errorMessage`, dan list kos pada `KosProvider` | Todo |

@@ -1,0 +1,13 @@
+# Ignore environment files containing secrets/config
+.env
+.env.*
+!.env.example
+
+# Flutter/Dart defaults
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/

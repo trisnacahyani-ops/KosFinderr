@@ -52,15 +52,25 @@
 - Pemilik kos hanya dapat membuat, mengubah, dan menghapus data kos yang memiliki `owner_id = auth.uid()`.
 - Data profil (`profiles`) hanya dapat dibaca dan diubah oleh pemilik akun itu sendiri (`id = auth.uid()`).
 
-## 10. Aturan Pengujian
+## 10. Aturan Pengujian & Definition of Done
 - Setiap fitur utama harus diuji sesuai Acceptance Criteria pada `docs/PRD.md`.
-- Pastikan tidak ada error kompilasi (`flutter analyze`) sebelum menyelesaikan task.
+- **Definition of Done (DoD)** untuk setiap task:
+  - `flutter analyze` bersih (tanpa error/warning baru).
+  - `flutter test` lulus.
+  - Aplikasi berhasil dijalankan pada perangkat/emulator Android.
+  - Melaporkan secara jujur bagian yang belum diuji (jika ada).
 
 ## 11. Aturan Git dan Commit
 - **DILARANG** melakukan `git commit` atau `git push` tanpa persetujuan eksplisit dari pengguna.
+- Aturan commit: **satu task satu commit**, dan pesan commit wajib menyebut **ID task** (contoh: `feat(T01): inisialisasi konfigurasi supabase`).
 - Pastikan tidak ada file sensitif atau secret yang ikut ter-commit.
 
-## 12. Aturan Pengerjaan Task
+## 12. Aturan Pengerjaan Task & Perubahan
 - **Agent wajib bekerja satu task dalam satu waktu** sesuai urutan pada `docs/TASKS.md`.
 - **Dilarang mengubah file di luar cakupan task yang sedang disetujui.**
+- Perubahan besar harus direncanakan terlebih dahulu bersama pengguna.
+- Selalu pilih solusi paling sederhana yang memenuhi kebutuhan tanpa over-engineering.
 - **Wajib meminta persetujuan pengguna** sebelum melanjutkan ke task berikutnya.
+
+## 13. Ketentuan Identitas Halaman About
+- Jika aplikasi menyertakan halaman *About*, wajib menampilkan identitas resmi pembuat/kelompok dan informasi mata kuliah Pemrograman Mobile sesuai ketentuan Worksheet 11b.
