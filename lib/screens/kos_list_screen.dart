@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/supabase_config.dart';
+import '../providers/auth_provider.dart';
 import '../providers/kos_provider.dart';
 import '../widgets/kos_card.dart';
+import '../widgets/kos_filter_bar.dart';
 import 'kos_detail_screen.dart';
+import 'login_screen.dart';
+import 'owner_dashboard_screen.dart';
 
 class KosListScreen extends StatelessWidget {
   const KosListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthProvider>();
+
     return Scaffold(
       appBar: AppBar(
         title: const Row(
@@ -20,6 +26,35 @@ class KosListScreen extends StatelessWidget {
           ],
         ),
         actions: [
+          if (auth.isLoggedIn) ...[
+            TextButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const OwnerDashboardScreen(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.dashboard_outlined),
+              label: const Text('Dashboard'),
+            ),
+            IconButton(
+              tooltip: 'Logout',
+              onPressed: () => auth.logout(),
+              icon: const Icon(Icons.logout_rounded),
+            ),
+          ] else
+            TextButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                );
+              },
+              icon: const Icon(Icons.login_rounded),
+              label: const Text('Masuk Pemilik'),
+            ),
           IconButton(
             tooltip: 'Refresh',
             onPressed: () => context.read<KosProvider>().refresh(),
@@ -35,13 +70,14 @@ class KosListScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextField(
-                  decoration: const InputDecoration(
-                    hintText: 'Cari berdasarkan area atau nama kos...',
-                    prefixIcon: Icon(Icons.search_rounded),
-                  ),
-                  onChanged: (value) =>
-                      context.read<KosProvider>().setSearchQuery(value),
+                Consumer<KosProvider>(
+                  builder: (context, provider, _) {
+                    return KosFilterBar(
+                      maxPrice: provider.maxPrice,
+                      onSearchChanged: provider.setSearchQuery,
+                      onMaxPriceChanged: provider.setMaxPrice,
+                    );
+                  },
                 ),
                 const SizedBox(height: 16),
                 Expanded(
@@ -75,7 +111,9 @@ class KosListScreen extends StatelessWidget {
                       }
                       if (provider.isEmpty) {
                         return const Center(
-                          child: Text('Data kos belum tersedia.'),
+                          child: Text(
+                            'Tidak ada kos yang sesuai pencarian atau filter.',
+                          ),
                         );
                       }
 

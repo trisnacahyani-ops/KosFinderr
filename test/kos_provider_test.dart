@@ -72,5 +72,14 @@ void main() {
       expect(provider.kosList, isEmpty);
       expect(provider.isEmpty, isTrue);
     });
+
+    test('filter harga maksimal membatasi hasil sesuai harga <= maxPrice', () {
+      provider.setMaxPrice(1200000);
+      expect(provider.kosList.length, 2);
+      expect(provider.kosList.every((k) => k.price <= 1200000), isTrue);
+
+      provider.setMaxPrice(null);
+      expect(provider.kosList.length, 3);
+    });
   });
 }
