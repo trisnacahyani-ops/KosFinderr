@@ -8,7 +8,7 @@
 | T02 | Membuat model `KosModel` dengan `fromJson` dan `toJson` | US-01, US-04 / AC 1, AC 4 | `lib/models/kos_model.dart` | Jalankan unit test parsing JSON ke `KosModel` dan sebaliknya | DONE |
 | T03 | Membuat `KosRepository` untuk mengambil daftar dan detail kos dari Supabase | US-01, US-04 / AC 1, AC 4 | `lib/repositories/kos_repository.dart` | Uji pemanggilan `getAllKos()` dan `getKosById()` terhadap data Supabase | DONE |
 | T04 | Membuat `KosProvider` untuk state daftar kos, loading, error, dan data kosong | US-01 / AC 1 | `lib/providers/kos_provider.dart`, `lib/main.dart` | Uji perubahan state `isLoading`, `errorMessage`, dan list kos pada `KosProvider` | DONE |
-| T05 | Membuat halaman daftar kos (`KosListScreen`) dan komponen `KosCard` | US-01 / AC 1 | `lib/screens/kos_list_screen.dart`, `lib/widgets/kos_card.dart` | Buka aplikasi dan verifikasi daftar kos, loading, pesan error, dan pesan data kosong sesuai AC 1 | Todo |
+| T05 | Membuat halaman daftar kos (`KosListScreen`) dan komponen `KosCard` | US-01 / AC 1 | `lib/screens/kos_list_screen.dart`, `lib/widgets/kos_card.dart` | Buka aplikasi dan verifikasi daftar kos, loading, pesan error, dan pesan data kosong sesuai AC 1 | DONE |
 | T06 | Membuat halaman detail kos (`KosDetailScreen`) dan navigasi dari daftar kos | US-04 / AC 4 | `lib/screens/kos_detail_screen.dart`, `lib/screens/kos_list_screen.dart` | Tekan salah satu item kos dan pastikan halaman detail menampilkan informasi lengkap sesuai AC 4 | Todo |
 
 ---
