@@ -17,7 +17,7 @@
 
 | ID | Tujuan | Story dan AC | File yang Boleh Diubah | Cara Pengujian | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| T07 | Menambahkan logika pencarian area (case-insensitive) pada `KosProvider` | US-02 / AC 2 | `lib/providers/kos_provider.dart` | Uji pencarian area dengan huruf besar, huruf kecil, dan kombinasi keduanya | Todo |
+| T07 | Menambahkan logika pencarian area (case-insensitive) pada `KosProvider` | US-02 / AC 2 | `lib/providers/kos_provider.dart` | Uji pencarian area dengan huruf besar, huruf kecil, dan kombinasi keduanya | DONE |
 | T08 | Menambahkan logika filter berdasarkan harga maksimal pada `KosProvider` | US-03 / AC 3 | `lib/providers/kos_provider.dart` | Uji filter harga maksimal dan pastikan hanya kos dengan harga <= batas yang tampil | Todo |
 | T09 | Menambahkan UI kolom pencarian, filter harga maksimal, dan pesan hasil pencarian kosong | US-02, US-03 / AC 2, AC 3 | `lib/screens/kos_list_screen.dart`, `lib/widgets/kos_filter_bar.dart` | Masukkan kata kunci area dan harga maksimal di layar, lalu verifikasi hasil dan tampilan saat hasil kosong | Todo |
 
